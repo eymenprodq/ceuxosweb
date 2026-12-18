@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050a07" />
+  <title>CeuxOS — Donanımını Tanıyan Akıllı İşletim Sistemi</title>
+  <meta name="description" content="CeuxOS, 512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanımı otomatik analiz eder ve en doğru sürümü tek tıkla kurar. Akıllı kurulum ekosistemi: CeuxOS Flash Tool ve CeuxOS PC Installer." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="CeuxOS — Donanımını Tanıyan Akıllı İşletim Sistemi" />
+  <meta property="og:description" content="512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanım gücünü otomatik analiz eder ve en doğru CeuxOS sürümünü tek tıkla kurar." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23050a07'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='%2300ff66' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: '#00ff66',
+            ink: '#050a07'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: #050a07;
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      color: #e8f5ee;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(0, 255, 102, 0.3);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #050a07;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 102, 0.22);
+      border-radius: 999px;
+      border: 2px solid #050a07;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 255, 102, 0.45);
+    }
+
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(70% 55% at 50% -6%, rgba(0, 255, 102, 0.17), transparent 66%),
+        radial-gradient(45% 40% at 88% 20%, rgba(0, 255, 102, 0.07), transparent 70%),
+        radial-gradient(45% 45% at 4% 68%, rgba(0, 255, 102, 0.06), transparent 70%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(0, 255, 102, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 102, 0.07) 1px, transparent 1px);
+      background-size: 58px 58px;
+      -webkit-mask-image: radial-gradient(ellipse 88% 68% at 50% 0%, #000 22%, transparent 86%);
+      mask-image: radial-gradient(ellipse 88% 68% at 50% 0%, #000 22%, transparent 86%);
+    }
+
+    .glass {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 55%, rgba(0, 255, 102, 0.022) 100%);
+      border: 1px solid rgba(0, 255, 102, 0.13);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease;
+    }
+
+    .glass-hover:hover {
+      border-color: rgba(0, 255, 102, 0.4);
+      box-shadow: 0 0 55px -18px rgba(0, 255, 102, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .neon {
+      color: #00ff66;
+      text-shadow: 0 0 22px rgba(0, 255, 102, 0.55), 0 0 60px rgba(0, 255, 102, 0.22);
+    }
+
+    .grad-title {
+      background: linear-gradient(180deg, #ffffff 0%, #d2ffe6 52%, #6bffab 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border-radius: 0.95rem;
+      border: 1px solid transparent;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-neon {
+      background: linear-gradient(180deg, #2bff85 0%, #00ff66 55%, #00e05a 100%);
+      color: #04150b;
+      border-color: rgba(0, 255, 102, 0.75);
+      box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.22), 0 14px 42px -14px rgba(0, 255, 102, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #45ff94 0%, #16ff74 55%, #00ee60 100%);
+      box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.55), 0 20px 58px -14px rgba(0, 255, 102, 1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(0, 255, 102, 0.05);
+      border-color: rgba(0, 255, 102, 0.35);
+      color: #b6ffd6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 255, 102, 0.13);
+      border-color: rgba(0, 255, 102, 0.8);
+      color: #eafff4;
+      box-shadow: 0 16px 46px -18px rgba(0, 255, 102, 0.9);
+    }
+
+    .ram-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 0.5rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(0, 255, 102, 0.2);
+      background: rgba(0, 255, 102, 0.04);
+      color: #a7c9b6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ram-chip:hover {
+      border-color: rgba(0, 255, 102, 0.6);
+      color: #eafff3;
+      background: rgba(0, 255, 102, 0.1);
+    }
+
+    .ram-chip.active {
+      background: rgba(0, 255, 102, 0.15);
+      border-color: #00ff66;
+      color: #00ff66;
+      box-shadow: 0 0 28px -8px rgba(0, 255, 102, 0.95), inset 0 0 22px -12px rgba(0, 255, 102, 0.9);
+    }
+
+    @keyframes panelPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.4);
+      }
+      100% {
+        box-shadow: 0 0 0 24px rgba(0, 255, 102, 0);
+      }
+    }
+
+    .pulse {
+      animation: panelPulse 0.55s ease-out;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .hero-anim {
+      animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes floatY {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .float-slow {
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    #siteHeader.scrolled {
+      background-color: rgba(5, 10, 7, 0.92);
+      border-bottom-color: rgba(0, 255, 102, 0.22);
+      box-shadow: 0 14px 44px -26px rgba(0, 255, 102, 0.95);
+    }
+
+    .ver-row {
+      transition: background 0.22s ease;
+    }
+
+    .ver-row:hover {
+      background: rgba(0, 255, 102, 0.055);
+    }
+
+    /* Üst güvenli kullanım uyarı bandı */
+    .top-warn-band {
+      position: relative;
+      z-index: 40;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+      background:
+        linear-gradient(180deg, rgba(251, 191, 36, 0.13) 0%, rgba(251, 191, 36, 0.05) 100%),
+        rgba(5, 10, 7, 0.9);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .top-warn-marquee {
+      display: flex;
+      white-space: nowrap;
+      animation: warnMarquee 28s linear infinite;
+    }
+
+    @keyframes warnMarquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .top-warn-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .top-warn-marquee {
+        animation: none !important;
+        white-space: normal !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-aura"></div>
+  <div class="bg-grid"></div>
+
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 border-b border-[#00ff66]/10 bg-[#050a07]/70 backdrop-blur-xl transition-all duration-300">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="group flex items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center rounded-xl border border-[#00ff66]/40 bg-[#00ff66]/10 text-[#00ff66] shadow-[0_0_25px_-8px_rgba(0,255,102,0.9)] transition-all duration-300 group-hover:shadow-[0_0_34px_-4px_rgba(0,255,102,1)]">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" />
+            <path d="M9.5 2.5v3M14.5 2.5v3M9.5 18.5v3M14.5 18.5v3M2.5 9.5h3M2.5 14.5h3M18.5 9.5h3M18.5 14.5h3" />
+          </svg>
+        </span>
+        <span class="text-[17px] font-black tracking-tight text-white">Ceux<span class="text-[#00ff66]">OS</span></span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-[13.5px] font-semibold text-emerald-50/60 md:flex">
+        <a href="#ozellikler" class="transition-colors hover:text-[#00ff66]">Özellikler</a>
+        <a href="#surumler" class="transition-colors hover:text-[#00ff66]">Sürümler</a>
+        <a href="#kurulum" class="transition-colors hover:text-[#00ff66]">Nasıl Kurulur?</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#indir" class="btn btn-neon hidden px-5 py-2.5 text-[13px] sm:inline-flex">Hemen İndir</a>
+        <button id="menuBtn" type="button" aria-label="Menüyü aç" class="grid h-10 w-10 place-items-center rounded-xl border border-[#00ff66]/25 text-[#00ff66] transition-colors hover:bg-[#00ff66]/10 md:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-[#00ff66]/10 bg-[#050a07]/95 px-5 pb-4 pt-2 md:hidden">
+      <a href="#ozellikler" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-emerald-50/70 transition-colors hover:bg-[#00ff66]/10 hover:text-[#00ff66]">Özellikler</a>
+      <a href="#surumler" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-emerald-50/70 transition-colors hover:bg-[#00ff66]/10 hover:text-[#00ff66]">Sürümler</a>
+      <a href="#kurulum" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-emerald-50/70 transition-colors hover:bg-[#00ff66]/10 hover:text-[#00ff66]">Nasıl Kurulur?</a>
+      <a href="#indir" class="btn btn-neon mt-2 w-full px-5 py-3 text-sm">Hemen İndir</a>
+    </div>
+  </header>
+
+  <!-- ===================== GÜVENLİ KULLANIM UYARISI (BAŞLANGIÇTA / GARANTİLİ) ===================== -->
+  <section aria-label="Güvenli Kullanım Uyarısı" class="top-warn-band fixed inset-x-0 top-16 z-40">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-8">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-300">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </span>
+
+      <div class="hidden shrink-0 items-center gap-2 sm:flex">
+        <span class="text-[10px] font-black uppercase tracking-[0.16em] text-amber-300">Güvenli Kullanım Uyarısı</span>
+        <span class="h-4 w-px bg-amber-400/30"></span>
+      </div>
+
+      <div class="relative flex-1 overflow-hidden">
+        <div class="top-warn-marquee text-[12px] font-medium text-amber-100/80">
+          <span class="pr-10">
+            ⚠ Kurulum öncesi tüm verilerinizi yedekleyin — Bootloader kilidi açıldığında dahili depolama tamamen silinir. &nbsp;•&nbsp; Bootloader kilidini açmak bazı üreticilerde garanti kapsamını sonlandırır. &nbsp;•&nbsp; İşlem sırasında cihazın şarjı en az %60 dolu olmalı, bilgisayarın güç bağlantısı kesilmemelidir. &nbsp;•&nbsp; Kurulum boyunca cihazı kapatmayın, USB kablosunu çıkarmayın ve aracı zorla sonlandırmayın. &nbsp;•&nbsp; CeuxOS bağımsız bir topluluk projesidir; oluşabilecek veri kaybı veya donanım arızalarından kullanıcı sorumludur. &nbsp;•&nbsp; Kurulumu yalnızca kendi sahip olduğunuz cihazlarda gerçekleştirin.
+          </span>
+          <span class="pr-10" aria-hidden="true">
+            ⚠ Kurulum öncesi tüm verilerinizi yedekleyin — Bootloader kilidi açıldığında dahili depolama tamamen silinir. &nbsp;•&nbsp; Bootloader kilidini açmak bazı üreticilerde garanti kapsamını sonlandırır. &nbsp;•&nbsp; İşlem sırasında cihazın şarjı en az %60 dolu olmalı, bilgisayarın güç bağlantısı kesilmemelidir. &nbsp;•&nbsp; Kurulum boyunca cihazı kapatmayın, USB kablosunu çıkarmayın ve aracı zorla sonlandırmayın. &nbsp;•&nbsp; CeuxOS bağımsız bir topluluk projesidir; oluşabilecek veri kaybı veya donanım arızalarından kullanıcı sorumludur. &nbsp;•&nbsp; Kurulumu yalnızca kendi sahip olduğunuz cihazlarda gerçekleştirin.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== /GÜVENLİ KULLANIM UYARISI ===================== -->
+
+  <main id="top" class="pt-[104px]">
+
+    <section class="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-14">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="flex flex-col items-center text-center">
+
+          <div class="hero-anim inline-flex items-center gap-2.5 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#00ff66]" style="animation-delay:0ms">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00ff66] opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-[#00ff66]"></span>
+            </span>
+            CeuxOS 4.0 Ultra yayında · Android 15+
+          </div>
+
+          <h1 class="hero-anim mt-7 max-w-4xl text-[2.15rem] font-black leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl" style="animation-delay:90ms">
+            <span class="grad-title">Donanımını Tanıyan</span><br />
+            <span class="neon">Akıllı İşletim Sistemi.</span>
+          </h1>
+
+          <p class="hero-anim mt-6 max-w-2xl text-[15px] leading-relaxed text-emerald-50/55 sm:text-lg" style="animation-delay:180ms">
+            512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanım gücünü otomatik analiz eder ve en doğru CeuxOS sürümünü tek tıkla kurar.
+          </p>
+
+          <div class="hero-anim mt-10 flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:items-center sm:gap-4" style="animation-delay:270ms">
+            <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_Setup_EXE.zip" class="btn btn-neon px-6 py-4 text-left">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="flex flex-col items-start gap-0.5">
+                <span class="text-[9.5px] font-bold uppercase tracking-[0.18em] opacity-65">Telefonlar İçin PC Aracı</span>
+                <span class="text-[13.5px] sm:text-[15px]">Windows İçin CeuxOS Flash Tool İndir (.EXE)</span>
+              </span>
+            </a>
+
+            <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_PC_Installer.iso" class="btn btn-ghost px-6 py-4 text-left">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="flex flex-col items-start gap-0.5">
+                <span class="text-[9.5px] font-bold uppercase tracking-[0.18em] opacity-70">Bilgisayarlar İçin USB İmajı</span>
+                <span class="text-[13.5px] sm:text-[15px]">PC Kurulum İmajını İndir (.ISO)</span>
+              </span>
+            </a>
+          </div>
+
+          <p class="hero-anim mt-5 text-[11.5px] font-medium tracking-wide text-emerald-50/35" style="animation-delay:340ms">
+            Ücretsiz · Reklam içermez · Açık kaynak topluluk projesi
+          </p>
+
+          <div class="hero-anim mx-auto mt-14 grid w-full max-w-3xl grid-cols-3 gap-3 sm:gap-5" style="animation-delay:420ms">
+            <div class="glass rounded-2xl px-3 py-5 text-center">
+              <p class="font-mono text-2xl font-black neon sm:text-3xl">7</p>
+              <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-50/40 sm:text-[11px]">Farklı Sürüm</p>
+            </div>
+            <div class="glass rounded-2xl px-3 py-5 text-center">
+              <p class="font-mono text-2xl font-black neon sm:text-3xl">512<span class="text-emerald-50/35">MB</span></p>
+              <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-50/40 sm:text-[11px]">Minimum RAM</p>
+            </div>
+            <div class="glass rounded-2xl px-3 py-5 text-center">
+              <p class="font-mono text-2xl font-black neon sm:text-3xl">16<span class="text-emerald-50/35">GB+</span></p>
+              <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-50/40 sm:text-[11px]">Maksimum Destek</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#00ff66]">Ne İşe Yarar?</span>
+          <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-5xl">
+            <span class="grad-title">İki Platform,</span> <span class="neon">Tek Ekosistem</span>
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-emerald-50/50">
+            Telefonunu ya da bilgisayarını kurmak için ihtiyacın olan her şey hazır. CeuxOS, cihazını analiz eder ve sana en uygun kurulum yolunu gösterir.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+
+          <article class="glass glass-hover rounded-3xl p-7 sm:p-8" data-reveal>
+            <div class="flex items-start justify-between gap-5">
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#00ff66]">Windows PC Aracı</span>
+                <h3 class="mt-4 text-2xl font-black tracking-tight text-white sm:text-[26px]">CeuxOS Flash Tool</h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-emerald-50/50">
+                  Telefonlar için tek tıkla kurulum. ADB, Fastboot ve tüm sürücüler aracın içinde hazır gelir; hiçbir şeyi elle kurman gerekmez.
+                </p>
+              </div>
+              <span class="float-slow grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#00ff66]/25 bg-[#00ff66]/[0.08] text-[#00ff66] shadow-[0_0_35px_-12px_rgba(0,255,102,0.9)]">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.6" />
+                  <line x1="10" y1="18" x2="14" y2="18" />
+                </svg>
+              </span>
+            </div>
+
+            <ul class="mt-7 space-y-3.5 text-[13.5px] leading-relaxed text-emerald-50/65">
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Dahili Google ADB / Fastboot:</strong> Ayrı sürücü veya platform-tools kurulumu yok, her şey tek pakette.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Otomatik RAM & MAC algılama:</strong> Cihaz bağlanır bağlanmaz donanım analiz edilir ve doğru sürüm önerilir.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Tek tıkla Bootloader kilidi açma:</strong> Karmaşık komut satırı yok, unlock akışı otomatik yürütülür.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">GApps seçimi:</strong> Google servislerini dahil et veya hariç tut; kurulum öncesi kararı sen verirsin.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Canlı log & kurtarma modu:</strong> Her adım ekranda izlenir, hata olursa otomatik geri alma devreye girer.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Windows 10 / 11 uyumlu:</strong> 32 ve 64 bit mimarilerde çalışır, kurulum gerektirmez (portable).</span>
+              </li>
+            </ul>
+
+            <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_Setup_EXE.zip" class="btn btn-neon mt-8 w-full px-5 py-3.5 text-[13.5px]">
+              <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              CeuxOS Flash Tool İndir (.EXE / .ZIP)
+            </a>
+          </article>
+
+          <article class="glass glass-hover rounded-3xl p-7 sm:p-8" data-reveal style="transition-delay:110ms">
+            <div class="flex items-start justify-between gap-5">
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#00ff66]">Bağımsız USB ISO</span>
+                <h3 class="mt-4 text-2xl font-black tracking-tight text-white sm:text-[26px]">CeuxOS PC Installer</h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-emerald-50/50">
+                  Bilgisayarlar için bağımsız kurulum imajı. USB'ye yazdır, önyükle ve CeuxOS'u doğrudan diske kur.
+                </p>
+              </div>
+              <span class="float-slow grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#00ff66]/25 bg-[#00ff66]/[0.08] text-[#00ff66] shadow-[0_0_35px_-12px_rgba(0,255,102,0.9)]" style="animation-delay:1.2s">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="13" rx="2.2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </span>
+            </div>
+
+            <ul class="mt-7 space-y-3.5 text-[13.5px] leading-relaxed text-emerald-50/65">
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Rufus / Ventoy desteği:</strong> ISO'yu boş bir USB belleğe yazdır, ekstra araç gerekmez.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Dahili Wi-Fi ağ tarayıcı:</strong> Kurulum sırasında ağları tarar ve sürücü kurmadan bağlanır.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Doğrudan diske kurulum:</strong> Canlı ortamdan çıkmadan bilgisayara kalıcı kurulum yapar, dual-boot destekler.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">Donanım analiz raporu:</strong> CPU, RAM ve depolama taranır, sürüm önerisi otomatik olarak sunulur.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">512 MB RAM'de bile açılır:</strong> Hafif grafik arayüz sayesinde eski bilgisayarlar yeniden hayat bulur.</span>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-[#00ff66]" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="font-semibold text-white">UEFI & Legacy BIOS:</strong> Hem yeni hem eski anakartlarda sorunsuz önyüklenebilir.</span>
+              </li>
+            </ul>
+
+            <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_PC_Installer.iso" class="btn btn-ghost mt-8 w-full px-5 py-3.5 text-[13.5px]">
+              <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              PC Kurulum İmajını İndir (.ISO)
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="surumler" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#00ff66]">Akıllı Sürüm Seçici</span>
+          <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-5xl">
+            <span class="grad-title">RAM'ine Göre</span> <span class="neon">Sürümünü Bul</span>
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-emerald-50/50">
+            Cihazının RAM miktarını seç; CeuxOS'un hangi sürümünü kuracağını anında gör. Flash Tool bu eşleştirmeyi kurulum sırasında otomatik olarak yapar.
+          </p>
+        </div>
+
+        <div class="glass mt-12 rounded-3xl p-6 sm:p-9" data-reveal>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#00ff66]/70">Cihazının RAM Miktarı</p>
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-emerald-50/30">7 sürüm · 512 MB → 16 GB+</p>
+          </div>
+
+          <div id="ramChips" class="mt-5 grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+            <button type="button" class="ram-chip" data-ram="512">512 MB</button>
+            <button type="button" class="ram-chip" data-ram="1">1 GB</button>
+            <button type="button" class="ram-chip" data-ram="2">2 GB</button>
+            <button type="button" class="ram-chip" data-ram="3">3 GB</button>
+            <button type="button" class="ram-chip" data-ram="4">4 GB</button>
+            <button type="button" class="ram-chip" data-ram="6">6 GB</button>
+            <button type="button" class="ram-chip" data-ram="8">8 GB</button>
+            <button type="button" class="ram-chip" data-ram="16">16 GB</button>
+          </div>
+
+          <div id="ramResult" class="mt-8 rounded-2xl border border-[#00ff66]/20 bg-[#00ff66]/[0.04] p-6 sm:p-8">
+            <div class="flex flex-col gap-7 md:flex-row md:items-center md:gap-10">
+
+              <div class="flex-1">
+                <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#00ff66]/70">Önerilen Sürüm</span>
+                <h3 id="resName" class="mt-2.5 text-3xl font-black leading-tight tracking-tight neon sm:text-4xl">CeuxOS 2.5 Plus</h3>
+                <p id="resDesc" class="mt-3.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                  4 GB RAM'li cihazlarda Android 13 deneyimi, gelişmiş bildirim ve tema desteği.
+                </p>
+                <a id="resLink" href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_Setup_EXE.zip" class="btn btn-neon mt-6 inline-flex px-5 py-3 text-[13px]">
+                  <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Bu sürüm için kurulum aracını indir
+                </a>
+              </div>
+
+              <div class="grid shrink-0 grid-cols-2 gap-3.5 md:w-72">
+                <div class="rounded-xl border border-white/5 bg-black/35 p-4">
+                  <p class="text-[9.5px] font-bold uppercase tracking-[0.16em] text-emerald-50/40">Android Tabanı</p>
+                  <p id="resAndroid" class="mt-1.5 font-mono text-[15px] font-bold text-white">Android 13</p>
+                </div>
+                <div class="rounded-xl border border-white/5 bg-black/35 p-4">
+                  <p class="text-[9.5px] font-bold uppercase tracking-[0.16em] text-emerald-50/40">RAM Aralığı</p>
+                  <p id="resRange" class="mt-1.5 font-mono text-[15px] font-bold text-white">4 GB – 6 GB</p>
+                </div>
+                <div class="col-span-2 rounded-xl border border-white/5 bg-black/35 p-4">
+                  <p class="text-[9.5px] font-bold uppercase tracking-[0.16em] text-emerald-50/40">Kurulum Yolu</p>
+                  <p class="mt-1.5 text-[13px] font-semibold text-[#00ff66]">CeuxOS Flash Tool ile tek tıkla kurulum</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="mt-10 overflow-hidden rounded-2xl border border-[#00ff66]/12 bg-black/25">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[700px] text-left text-[13.5px]">
+                <thead>
+                  <tr class="border-b border-[#00ff66]/15 text-[10px] font-bold uppercase tracking-[0.16em] text-[#00ff66]/70">
+                    <th class="px-6 py-4 font-bold">Sürüm</th>
+                    <th class="px-6 py-4 font-bold">RAM Aralığı</th>
+                    <th class="px-6 py-4 font-bold">Android Tabanı</th>
+                    <th class="px-6 py-4 font-bold">Hedef Cihaz</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">0.5</span> Nano</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">512 MB – 1 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 8.1 / 9 Go</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Efsane cihazlar</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">1.0</span> Lite</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">1 GB – 2 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 10</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Giriş seviyesi</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">1.5</span> Classic</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">2 GB – 3 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 11</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Orta segment</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">2.0</span> Core</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">3 GB – 4 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 12L</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Dengeli kullanım</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">2.5</span> Plus</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">4 GB – 6 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 13</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Üst orta segment</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">3.0</span> Pro</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">6 GB – 8 GB</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 14</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Üst segment</td>
+                  </tr>
+                  <tr class="ver-row">
+                    <td class="px-6 py-4 font-bold text-white"><span class="font-mono text-[#00ff66]">4.0</span> Ultra</td>
+                    <td class="px-6 py-4 font-mono text-emerald-50/60">8 GB – 16 GB+</td>
+                    <td class="px-6 py-4 text-emerald-50/60">Android 15+</td>
+                    <td class="px-6 py-4 text-emerald-50/45">Amiral gemisi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="kurulum" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#00ff66]">Nasıl Kurulur?</span>
+          <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-5xl">
+            <span class="grad-title">3 Adımda</span> <span class="neon">Kuruluma Hazır</span>
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-emerald-50/50">
+            Telefon ya da bilgisayar fark etmez; CeuxOS her iki platformda da karmaşık komutlar olmadan kurulur.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+
+          <div class="glass glass-hover rounded-3xl p-7 sm:p-8" data-reveal>
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-xl border border-[#00ff66]/25 bg-[#00ff66]/[0.08] text-[#00ff66]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.6" />
+                  <line x1="10" y1="18" x2="14" y2="18" />
+                </svg>
+              </span>
+              <h3 class="text-xl font-black tracking-tight text-white">Telefon İçin Kurulum</h3>
+            </div>
+
+            <ol class="mt-7 space-y-6">
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">1</span>
+                <div>
+                  <p class="font-bold text-white">Flash Tool'u indir ve çalıştır</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    <span class="font-mono text-[12.5px] text-[#00ff66]/85">CeuxOS_Setup_EXE.zip</span> dosyasını indir, klasöre çıkar ve <span class="font-mono text-[12.5px] text-[#00ff66]/85">CeuxOS_Setup.exe</span> dosyasına çift tıkla.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">2</span>
+                <div>
+                  <p class="font-bold text-white">Telefonu bağla ve algılamayı bekle</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    Telefonun Geliştirici Seçenekleri'nden <span class="font-semibold text-white">USB Hata Ayıklama</span> ve <span class="font-semibold text-white">OEM Kilidi Açma</span> seçeneklerini aç. Aracı USB ile bağladığında RAM, MAC ve model bilgileri otomatik okunur.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">3</span>
+                <div>
+                  <p class="font-bold text-white">Sürümü onayla ve kur</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    Araç, RAM'ine göre önerilen CeuxOS sürümünü gösterir. GApps tercihini seç, <span class="font-semibold text-white">Kur</span> butonuna bas. İşlem bitince telefon otomatik olarak yeniden başlar.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-7 sm:p-8" data-reveal style="transition-delay:110ms">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-xl border border-[#00ff66]/25 bg-[#00ff66]/[0.08] text-[#00ff66]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="13" rx="2.2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </span>
+              <h3 class="text-xl font-black tracking-tight text-white">PC İçin Kurulum</h3>
+            </div>
+
+            <ol class="mt-7 space-y-6">
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">1</span>
+                <div>
+                  <p class="font-bold text-white">ISO imajını indir</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    <span class="font-mono text-[12.5px] text-[#00ff66]/85">CeuxOS_PC_Installer.iso</span> dosyasını bilgisayarına indir. En az 4 GB kapasiteli boş bir USB belleğin olduğundan emin ol.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">2</span>
+                <div>
+                  <p class="font-bold text-white">USB belleğe yazdır</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    Rufus veya Ventoy ile imajı USB'ye yazdır. Yazma modu olarak <span class="font-semibold text-white">DD / GPT</span> seçeneğini kullanman önerilir.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#00ff66]/35 bg-[#00ff66]/[0.08] font-mono text-[13px] font-bold text-[#00ff66]">3</span>
+                <div>
+                  <p class="font-bold text-white">USB'den önyükle ve kur</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-emerald-50/55">
+                    Önyükleme menüsünü aç (F12 / F2 / Del), USB'yi seç. Canlı ortamda dahili Wi-Fi tarayıcısından ağına bağlan ve <span class="font-semibold text-white">Diske Kur</span> ile kurulumu tamamla.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="indir" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="glass relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-14" data-reveal>
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(0,255,102,0.18),transparent_65%)]"></div>
+          <div class="pointer-events-none absolute -bottom-24 left-1/2 h-48 w-[120%] -translate-x-1/2 rounded-full bg-[#00ff66]/10 blur-3xl"></div>
+
+          <div class="relative">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#00ff66]/25 bg-[#00ff66]/5 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#00ff66]">Hemen İndir</span>
+            <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-5xl">
+              <span class="grad-title">Cihazını</span> <span class="neon">CeuxOS ile Tanıştır</span>
+            </h2>
+            <p class="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-emerald-50/55">
+              Telefonun için Flash Tool'u, bilgisayarın için kurulum imajını indir. Gerisini CeuxOS halleder; donanımını analiz eder ve doğru sürümü tek tıkla kurar.
+            </p>
+
+            <div class="mt-9 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+              <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_Setup_EXE.zip" class="btn btn-neon px-6 py-4 text-left">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span class="flex flex-col items-start gap-0.5">
+                  <span class="text-[9.5px] font-bold uppercase tracking-[0.18em] opacity-65">Telefonlar İçin PC Aracı</span>
+                  <span class="text-[13.5px] sm:text-[15px]">Windows İçin CeuxOS Flash Tool İndir (.EXE)</span>
+                </span>
+              </a>
+
+              <a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_PC_Installer.iso" class="btn btn-ghost px-6 py-4 text-left">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span class="flex flex-col items-start gap-0.5">
+                  <span class="text-[9.5px] font-bold uppercase tracking-[0.18em] opacity-70">Bilgisayarlar İçin USB İmajı</span>
+                  <span class="text-[13.5px] sm:text-[15px]">PC Kurulum İmajını İndir (.ISO)</span>
+                </span>
+              </a>
+            </div>
+
+            <p class="mt-6 text-[11.5px] font-medium tracking-wide text-emerald-50/35">
+              İndirmeler GitHub Releases üzerinden doğrudan sağlanır · Ücretsiz · Reklam içermez
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#00ff66]/10 bg-[#040806]/85">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+      <div class="grid gap-10 md:grid-cols-4">
+
+        <div class="md:col-span-2">
+          <a href="#top" class="group inline-flex items-center gap-2.5">
+            <span class="grid h-9 w-9 place-items-center rounded-xl border border-[#00ff66]/40 bg-[#00ff66]/10 text-[#00ff66] shadow-[0_0_25px_-8px_rgba(0,255,102,0.9)]">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2.5" />
+                <path d="M9.5 2.5v3M14.5 2.5v3M9.5 18.5v3M14.5 18.5v3M2.5 9.5h3M2.5 14.5h3M18.5 9.5h3M18.5 14.5h3" />
+              </svg>
+            </span>
+            <span class="text-[17px] font-black tracking-tight text-white">Ceux<span class="text-[#00ff66]">OS</span></span>
+          </a>
+          <p class="mt-4 max-w-sm text-[13.5px] leading-relaxed text-emerald-50/45">
+            Donanımını tanıyan akıllı işletim sistemi ve kurulum ekosistemi. 512 MB RAM'den 16 GB+ amiral gemilerine kadar her cihazda doğru sürüm, doğru kurulum.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#00ff66]/70">Ürün</h4>
+          <ul class="mt-4 space-y-2.5 text-[13.5px] text-emerald-50/50">
+            <li><a href="#ozellikler" class="transition-colors hover:text-[#00ff66]">Özellikler</a></li>
+            <li><a href="#surumler" class="transition-colors hover:text-[#00ff66]">Sürümler</a></li>
+            <li><a href="#kurulum" class="transition-colors hover:text-[#00ff66]">Nasıl Kurulur?</a></li>
+            <li><a href="#indir" class="transition-colors hover:text-[#00ff66]">İndir</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#00ff66]/70">Kaynaklar</h4>
+          <ul class="mt-4 space-y-2.5 text-[13.5px] text-emerald-50/50">
+            <li><a href="https://github.com/eymenprodq/CeuxOS" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#00ff66]">GitHub Deposu</a></li>
+            <li><a href="https://github.com/eymenprodq/CeuxOS/releases" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#00ff66]">Sürüm Notları</a></li>
+            <li><a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_Setup_EXE.zip" class="transition-colors hover:text-[#00ff66]">Flash Tool (.EXE)</a></li>
+            <li><a href="https://github.com/eymenprodq/CeuxOS/releases/download/download/CeuxOS_PC_Installer.iso" class="transition-colors hover:text-[#00ff66]">PC Installer (.ISO)</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-7 text-[11.5px] text-emerald-50/35 sm:flex-row">
+        <p>© <span id="year">2026</span> CeuxOS. Tüm hakları saklıdır.</p>
+        <p class="text-center sm:text-right">Android, Google LLC'nin tescilli markasıdır. CeuxOS bağımsız bir topluluk projesidir.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var RAM_DATA = {
+        '512': {
+          name: 'CeuxOS 0.5 Nano',
+          android: 'Android 8.1 / 9 Go',
+          range: '512 MB – 1 GB',
+          desc: 'Tek çekirdekli, 512 MB RAM\'li efsane cihazlar için. Android Go tabanlı, minimum kaynak tüketen hafif arayüz.'
+        },
+        '1': {
+          name: 'CeuxOS 1.0 Lite',
+          android: 'Android 10',
+          range: '1 GB – 2 GB',
+          desc: '1 GB RAM\'li giriş seviyesi telefonlar için optimize edilmiş hafif sürüm. Arka plan servisleri kısıtlanır.'
+        },
+        '2': {
+          name: 'CeuxOS 1.5 Classic',
+          android: 'Android 11',
+          range: '2 GB – 3 GB',
+          desc: '2 GB RAM\'li orta segment cihazlarda dengeli performans ve tam arayüz deneyimi sunar.'
+        },
+        '3': {
+          name: 'CeuxOS 2.0 Core',
+          android: 'Android 12L',
+          range: '3 GB – 4 GB',
+          desc: '3 GB RAM\'li cihazlarda Android 12L\'nin tablet ve telefon uyumlu dinamik arayüzü.'
+        },
+        '4': {
+          name: 'CeuxOS 2.5 Plus',
+          android: 'Android 13',
+          range: '4 GB – 6 GB',
+          desc: '4 GB RAM\'li cihazlarda Android 13 deneyimi, gelişmiş bildirim ve tema desteği.'
+        },
+        '6': {
+          name: 'CeuxOS 3.0 Pro',
+          android: 'Android 14',
+          range: '6 GB – 8 GB',
+          desc: '6 GB RAM\'li üst segment cihazlarda tam performans ve gelişmiş çoklu görev yönetimi.'
+        },
+        '8': {
+          name: 'CeuxOS 4.0 Ultra',
+          android: 'Android 15+',
+          range: '8 GB – 16 GB+',
+          desc: '8 GB ve üzeri amiral gemileri için tüm özellikler açık: yapay zekâ destekli kaynak yönetimi ve 120 Hz optimizasyonu.'
+        },
+        '16': {
+          name: 'CeuxOS 4.0 Ultra',
+          android: 'Android 15+',
+          range: '8 GB – 16 GB+',
+          desc: '16 GB+ RAM\'li amiral gemilerinde sınır yok: tüm CeuxOS özellikleri, yapay zekâ destekli kaynak yönetimi ve 120 Hz+ optimizasyonu.'
+        }
+      };
+
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.ram-chip'));
+      var resName = document.getElementById('resName');
+      var resDesc = document.getElementById('resDesc');
+      var resAndroid = document.getElementById('resAndroid');
+      var resRange = document.getElementById('resRange');
+      var resPanel = document.getElementById('ramResult');
+
+      function selectRam(value) {
+        var data = RAM_DATA[value];
+        if (!data || !resName || !resDesc || !resAndroid || !resRange || !resPanel) {
+          return;
+        }
+
+        for (var i = 0; i < chips.length; i++) {
+          if (chips[i].getAttribute('data-ram') === value) {
+            chips[i].classList.add('active');
+          } else {
+            chips[i].classList.remove('active');
+          }
+        }
+
+        resName.textContent = data.name;
+        resDesc.textContent = data.desc;
+        resAndroid.textContent = data.android;
+        resRange.textContent = data.range;
+
+        resPanel.classList.remove('pulse');
+        void resPanel.offsetWidth;
+        resPanel.classList.add('pulse');
+      }
+
+      for (var c = 0; c < chips.length; c++) {
+        (function (chip) {
+          chip.addEventListener('click', function () {
+            selectRam(chip.getAttribute('data-ram'));
+          });
+        })(chips[c]);
+      }
+
+      selectRam('4');
+
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        var mobileLinks = mobileMenu.querySelectorAll('a');
+        for (var m = 0; m < mobileLinks.length; m++) {
+          mobileLinks[m].addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        }
+      }
+
+      var header = document.getElementById('siteHeader');
+
+      function onScroll() {
+        if (!header) {
+          return;
+        }
+        if (window.scrollY > 12) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var revealEls = document.querySelectorAll('[data-reveal]');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (entries[e].isIntersecting) {
+              entries[e].target.classList.add('in');
+              observer.unobserve(entries[e].target);
+            }
+          }
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        for (var r = 0; r < revealEls.length; r++) {
+          observer.observe(revealEls[r]);
+        }
+      } else {
+        for (var r2 = 0; r2 < revealEls.length; r2++) {
+          revealEls[r2].classList.add('in');
+        }
+      }
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+
+  <noscript>
+    <style>
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .top-warn-marquee {
+        animation: none !important;
+        white-space: normal !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+</body>
+</html>
