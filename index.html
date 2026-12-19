@@ -8,9 +8,15 @@
   <title>CeuxOS — Donanımını Tanıyan Akıllı İşletim Sistemi</title>
   <meta name="description" content="CeuxOS, 512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanımı otomatik analiz eder ve en doğru sürümü tek tıkla kurar. Akıllı kurulum ekosistemi: CeuxOS Flash Tool ve CeuxOS PC Installer." />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ceuxos.vercel.app/" />
   <meta property="og:title" content="CeuxOS — Donanımını Tanıyan Akıllı İşletim Sistemi" />
   <meta property="og:description" content="512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanım gücünü otomatik analiz eder ve en doğru CeuxOS sürümünü tek tıkla kurar." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ceuxos.vercel.app/" />
+  <meta property="og:site_name" content="CeuxOS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CeuxOS — Donanımını Tanıyan Akıllı İşletim Sistemi" />
+  <meta name="twitter:description" content="512 MB RAM'li eski cihazlardan 16 GB+ amiral gemilerine kadar donanım gücünü otomatik analiz eder ve en doğru CeuxOS sürümünü tek tıkla kurar." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -32,6 +38,30 @@
         }
       }
     };
+  </script>
+
+  <script>
+    try {
+      if (localStorage.getItem('ceuxos_warn_ack_v1') === '1') {
+        document.documentElement.classList.add('warn-acked');
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CeuxOS",
+    "operatingSystem": "Android, Windows",
+    "applicationCategory": "UtilityApplication",
+    "description": "Donanımını tanıyan akıllı işletim sistemi. 512 MB RAM'den 16 GB+ cihazlara kadar otomatik sürüm seçimi ve tek tıkla kurulum.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "TRY"
+    }
+  }
   </script>
 
   <style>
@@ -56,6 +86,15 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+    }
+
+    html:not(.warn-acked),
+    html:not(.warn-acked) body {
+      overflow: hidden;
+    }
+
+    html.warn-acked #warnGate {
+      display: none !important;
     }
 
     ::selection {
@@ -120,6 +159,14 @@
       transform: translateY(-3px);
     }
 
+    .warn-card {
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.1) 0%, rgba(5, 10, 7, 0.94) 55%, rgba(251, 191, 36, 0.06) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 0 80px -22px rgba(251, 191, 36, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
     .neon {
       color: #00ff66;
       text-shadow: 0 0 22px rgba(0, 255, 102, 0.55), 0 0 60px rgba(0, 255, 102, 0.22);
@@ -150,6 +197,13 @@
 
     .btn:active {
       transform: scale(0.985);
+    }
+
+    .btn[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
     }
 
     .btn-neon {
@@ -278,35 +332,9 @@
       background: rgba(0, 255, 102, 0.055);
     }
 
-    /* Üst güvenli kullanım uyarı bandı */
-    .top-warn-band {
-      position: relative;
-      z-index: 40;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
-      background:
-        linear-gradient(180deg, rgba(251, 191, 36, 0.13) 0%, rgba(251, 191, 36, 0.05) 100%),
-        rgba(5, 10, 7, 0.9);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
-
-    .top-warn-marquee {
-      display: flex;
-      white-space: nowrap;
-      animation: warnMarquee 28s linear infinite;
-    }
-
-    @keyframes warnMarquee {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .top-warn-marquee:hover {
-      animation-play-state: paused;
+    #warnCheck:focus-visible {
+      outline: 2px solid #00ff66;
+      outline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -321,12 +349,6 @@
 
       [data-reveal] {
         opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .top-warn-marquee {
-        animation: none !important;
-        white-space: normal !important;
         transform: none !important;
       }
     }
@@ -375,39 +397,76 @@
     </div>
   </header>
 
-  <!-- ===================== GÜVENLİ KULLANIM UYARISI (BAŞLANGIÇTA / GARANTİLİ) ===================== -->
-  <section aria-label="Güvenli Kullanım Uyarısı" class="top-warn-band fixed inset-x-0 top-16 z-40">
-    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-8">
-      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-300">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-          <line x1="12" y1="9" x2="12" y2="13" />
-          <line x1="12" y1="17" x2="12.01" y2="17" />
-        </svg>
-      </span>
+  <div id="warnGate" class="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="warnTitle" aria-describedby="warnDesc">
+    <div class="absolute inset-0 bg-[#050a07]/92 backdrop-blur-md"></div>
 
-      <div class="hidden shrink-0 items-center gap-2 sm:flex">
-        <span class="text-[10px] font-black uppercase tracking-[0.16em] text-amber-300">Güvenli Kullanım Uyarısı</span>
-        <span class="h-4 w-px bg-amber-400/30"></span>
-      </div>
-
-      <div class="relative flex-1 overflow-hidden">
-        <div class="top-warn-marquee text-[12px] font-medium text-amber-100/80">
-          <span class="pr-10">
-            ⚠ Kurulum öncesi tüm verilerinizi yedekleyin — Bootloader kilidi açıldığında dahili depolama tamamen silinir. &nbsp;•&nbsp; Bootloader kilidini açmak bazı üreticilerde garanti kapsamını sonlandırır. &nbsp;•&nbsp; İşlem sırasında cihazın şarjı en az %60 dolu olmalı, bilgisayarın güç bağlantısı kesilmemelidir. &nbsp;•&nbsp; Kurulum boyunca cihazı kapatmayın, USB kablosunu çıkarmayın ve aracı zorla sonlandırmayın. &nbsp;•&nbsp; CeuxOS bağımsız bir topluluk projesidir; oluşabilecek veri kaybı veya donanım arızalarından kullanıcı sorumludur. &nbsp;•&nbsp; Kurulumu yalnızca kendi sahip olduğunuz cihazlarda gerçekleştirin.
-          </span>
-          <span class="pr-10" aria-hidden="true">
-            ⚠ Kurulum öncesi tüm verilerinizi yedekleyin — Bootloader kilidi açıldığında dahili depolama tamamen silinir. &nbsp;•&nbsp; Bootloader kilidini açmak bazı üreticilerde garanti kapsamını sonlandırır. &nbsp;•&nbsp; İşlem sırasında cihazın şarjı en az %60 dolu olmalı, bilgisayarın güç bağlantısı kesilmemelidir. &nbsp;•&nbsp; Kurulum boyunca cihazı kapatmayın, USB kablosunu çıkarmayın ve aracı zorla sonlandırmayın. &nbsp;•&nbsp; CeuxOS bağımsız bir topluluk projesidir; oluşabilecek veri kaybı veya donanım arızalarından kullanıcı sorumludur. &nbsp;•&nbsp; Kurulumu yalnızca kendi sahip olduğunuz cihazlarda gerçekleştirin.
-          </span>
+    <div class="warn-card relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-9">
+      <div class="flex items-start gap-4">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-amber-400/40 bg-amber-400/15 text-amber-300">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </span>
+        <div>
+          <h2 id="warnTitle" class="text-xl font-black tracking-tight text-amber-200 sm:text-2xl">Güvenli Kullanım Uyarısı</h2>
+          <p id="warnDesc" class="mt-2 text-[13px] leading-relaxed text-amber-100/70">
+            CeuxOS kurulumuna ve indirmeye başlamadan önce lütfen aşağıdaki uyarıları dikkatle okuyun. Devam etmek için onay vermeniz gerekir.
+          </p>
         </div>
       </div>
+
+      <ul class="mt-6 space-y-3 text-[13px] leading-relaxed text-amber-100/75">
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>Kurulum öncesinde cihazınızdaki tüm verileri yedekleyin. Bootloader kilidi açıldığında dahili depolama tamamen silinir.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>Bootloader kilidini açmak bazı üreticilerde garanti kapsamını sonlandırır.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>İşlem sırasında cihazın şarjı en az %60 dolu olmalı ve bilgisayarın güç bağlantısı kesilmemelidir.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>Kurulum boyunca cihazı kapatmayın, USB kablosunu çıkarmayın ve aracı zorla sonlandırmayın.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>CeuxOS bağımsız bir topluluk projesidir. Oluşabilecek veri kaybı veya donanım arızalarından kullanıcı sorumludur.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/90"></span>
+          <span>Kurulumu yalnızca kendi sahip olduğunuz cihazlarda gerçekleştirin.</span>
+        </li>
+      </ul>
+
+      <label for="warnCheck" class="mt-7 flex cursor-pointer items-start gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4 transition-colors hover:border-amber-400/50">
+        <input id="warnCheck" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#00ff66]" />
+        <span class="text-[12.5px] leading-relaxed text-amber-100/85">
+          Yukarıdaki güvenli kullanım uyarılarının tamamını okudum, anladım ve doğabilecek sonuçların sorumluluğunu kabul ediyorum.
+        </span>
+      </label>
+
+      <button id="warnAccept" type="button" disabled class="btn btn-neon mt-6 w-full px-5 py-3.5 text-[14px]">
+        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        Uyarıları Okudum, Devam Et
+      </button>
+
+      <p class="mt-4 text-center text-[11px] leading-relaxed text-emerald-50/35">
+        Bu onay yalnızca bu cihazda saklanır ve bir daha gösterilmez. Uyarıları dilediğiniz zaman alt bölümden tekrar açabilirsiniz.
+      </p>
     </div>
-  </section>
-  <!-- ===================== /GÜVENLİ KULLANIM UYARISI ===================== -->
+  </div>
 
-  <main id="top" class="pt-[104px]">
+  <main id="top" class="pt-16">
 
-    <section class="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-14">
+    <section class="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="flex flex-col items-center text-center">
 
@@ -956,7 +1015,18 @@
 
       </div>
 
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-7 text-[11.5px] text-emerald-50/35 sm:flex-row">
+      <div class="mt-10 flex justify-center">
+        <button id="reopenWarn" type="button" class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/[0.06] px-4 py-2 text-[11.5px] font-semibold text-amber-200/80 transition-colors hover:border-amber-400/60 hover:bg-amber-400/[0.12] hover:text-amber-100">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          Güvenli kullanım uyarılarını tekrar oku
+        </button>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-7 text-[11.5px] text-emerald-50/35 sm:flex-row">
         <p>© <span id="year">2026</span> CeuxOS. Tüm hakları saklıdır.</p>
         <p class="text-center sm:text-right">Android, Google LLC'nin tescilli markasıdır. CeuxOS bağımsız bir topluluk projesidir.</p>
       </div>
@@ -966,6 +1036,53 @@
   <script>
     (function () {
       'use strict';
+
+      var WARN_KEY = 'ceuxos_warn_ack_v1';
+      var warnCheck = document.getElementById('warnCheck');
+      var warnAccept = document.getElementById('warnAccept');
+      var reopenWarn = document.getElementById('reopenWarn');
+
+      if (warnCheck && warnAccept) {
+        warnCheck.addEventListener('change', function () {
+          warnAccept.disabled = !warnCheck.checked;
+        });
+
+        warnAccept.addEventListener('click', function () {
+          if (!warnCheck.checked) {
+            return;
+          }
+
+          document.documentElement.classList.add('warn-acked');
+
+          try {
+            localStorage.setItem(WARN_KEY, '1');
+          } catch (e) {}
+
+          var firstDownload = document.querySelector('#top .btn-neon');
+          if (firstDownload) {
+            firstDownload.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      if (reopenWarn) {
+        reopenWarn.addEventListener('click', function () {
+          document.documentElement.classList.remove('warn-acked');
+
+          if (warnCheck) {
+            warnCheck.checked = false;
+          }
+          if (warnAccept) {
+            warnAccept.disabled = true;
+          }
+
+          try {
+            localStorage.removeItem(WARN_KEY);
+          } catch (e) {}
+
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      }
 
       var RAM_DATA = {
         '512': {
@@ -1124,14 +1241,17 @@
 
   <noscript>
     <style>
-      [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
+      html,
+      body {
+        overflow: auto !important;
       }
 
-      .top-warn-marquee {
-        animation: none !important;
-        white-space: normal !important;
+      #warnGate {
+        display: none !important;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
         transform: none !important;
       }
     </style>
